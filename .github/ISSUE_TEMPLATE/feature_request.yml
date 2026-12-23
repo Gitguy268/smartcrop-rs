@@ -1,0 +1,11 @@
+name: Idea
+description: Something smartcrop-rs should do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What and why
+      description: Changes to how crops are chosen belong in smartcrop.js, because this port gives the same results.
+    validations:
+      required: true

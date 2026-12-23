@@ -1,0 +1,19 @@
+{
+  "name": "smartcrop-rs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "smartcrop.js with its analysis in Rust (WebAssembly)",
+  "license": "MIT",
+  "main": "./smartcrop.js",
+  "scripts": {
+    "build": "cargo build --release --locked && node test/copy-wasm.mjs",
+    "test": "node --test test/node.test.mjs",
+    "test:browser": "node test/browser.mjs",
+    "bench": "node test/bench.mjs"
+  },
+  "devDependencies": {
+    "chai": "4.5.0",
+    "mocha": "11.7.4",
+    "playwright": "1.65.2"
+  }
+}

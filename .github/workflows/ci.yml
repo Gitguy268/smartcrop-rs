@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # First the committed WebAssembly, then a fresh build of it.
+      - run: npm test
+      - run: cargo fmt --check && cargo clippy --release --locked -- -D warnings
+      - run: npm run build
+      - run: npm test
+      # smartcrop.js's own tests and sample photos.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: jwagner/smartcrop.js
+          ref: 0e207ed910625f91b07d35865c71a9621a63ebdb
+          path: upstream
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+        env:
+          UPSTREAM: ${{ github.workspace }}/upstream
