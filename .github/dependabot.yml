@@ -11,3 +11,7 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
+    ignore:
+      # smartcrop.js's tests need chai as a global, which chai 5 and later no longer has.
+      - dependency-name: chai
+        update-types: [version-update:semver-major]
